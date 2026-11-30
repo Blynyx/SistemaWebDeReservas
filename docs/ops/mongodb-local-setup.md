@@ -62,7 +62,7 @@ npm run mongo:indexes
 npm run mongo:seed
 ```
 
-Crea la organización `demo-reservas` (`admin@demo.local`, `profesional@demo.local`, `cliente@demo.local`) sin eliminar ni duplicar datos existentes.
+Crea de forma idempotente las organizaciones de presentación `centro-medico-san-rafael` (*Centro Médico San Rafael*) y `studio-belleza-nova` (*Studio Belleza Nova*) con cuentas formales por rol, servicios, horarios, bloqueos y citas sin eliminar ni duplicar organizaciones existentes.
 
 ### 7. Iniciar el backend
 

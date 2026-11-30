@@ -136,7 +136,7 @@ npm run mongo:seed
 - `npm run mongo:rs:init`: inicializa el Replica Set `rs0` de forma idempotente y verifica que el nodo esté en estado `PRIMARY`.
 - `npm run mongo:check`: confirma conectividad y soporte de transacciones en `rs0`.
 - `npm run mongo:indexes`: crea de forma idempotente todos los índices multi-tenant y de concurrencia.
-- `npm run mongo:seed`: crea la organización demo `demo-reservas`, 1 servicio (`Consulta General`, 60 min), 1 profesional (`Ana Torres`) con horarios lunes a viernes `09:00–13:00`, 1 cliente (`Cliente Demo`) y 4 cuentas de demostración (`ADMIN`, `RECEPTIONIST`, `PROFESSIONAL`, `CLIENT`), sin crear citas en fechas fijas. Re-ejecutarlo es completamente idempotente.
+- `npm run mongo:seed`: crea de forma idempotente dos organizaciones de rubros distintos para demostrar el modelo SaaS multi-tenant: **Centro Médico San Rafael** (`centro-medico-san-rafael`) y **Studio Belleza Nova** (`studio-belleza-nova`), con servicios, profesionales, horarios, bloqueos excepcionales, clientes, cuentas por rol, citas en todos los estados y notificaciones internas. Re-ejecutarlo no duplica datos ni sobrescribe organizaciones existentes.
 
 Para más detalles operativos de MongoDB, consultar [docs/ops/mongodb-local-setup.md](docs/ops/mongodb-local-setup.md).
 
@@ -162,16 +162,37 @@ npm run dev
 
 ---
 
-## 9. Credenciales exclusivamente de demostración
+## 9. Credenciales académicas de presentación local
 
-Creadas por `npm run mongo:seed` sobre la organización **`demo-reservas`** (solo para pruebas locales):
+Creadas por `npm run mongo:seed` (solo para evaluación local).
 
-| Rol | Organización (slug) | Correo | Contraseña |
-| --- | --- | --- | --- |
-| `ADMIN` | `demo-reservas` | `admin@demo.local` | `Admin123!` |
-| `RECEPTIONIST` | `demo-reservas` | `recepcion@demo.local` | `Recepcion123!` |
-| `PROFESSIONAL` | `demo-reservas` | `profesional@demo.local` | `Profesional123!` |
-| `CLIENT` | `demo-reservas` | `cliente@demo.local` | `Cliente123!` |
+### Organización 1: **Centro Médico San Rafael** (`centro-medico-san-rafael`)
+
+| Rol | Nombre | Organización (slug) | Correo | Contraseña |
+| --- | --- | --- | --- | --- |
+| `ADMIN` | María Torres | `centro-medico-san-rafael` | `maria.torres@sanrafael.pe` | `Admin123!` |
+| `RECEPTIONIST` | Carla Rojas | `centro-medico-san-rafael` | `carla.rojas@sanrafael.pe` | `Recepcion123!` |
+| `PROFESSIONAL` | Dra. Ana Torres | `centro-medico-san-rafael` | `ana.torres@sanrafael.pe` | `Profesional123!` |
+| `PROFESSIONAL` | Dr. Luis Mendoza | `centro-medico-san-rafael` | `luis.mendoza@sanrafael.pe` | `Profesional123!` |
+| `CLIENT` | Juan Pérez | `centro-medico-san-rafael` | `juan.perez@correo.pe` | `Cliente123!` |
+| `CLIENT` | Lucía Ramos | `centro-medico-san-rafael` | `lucia.ramos@correo.pe` | `Cliente123!` |
+| `CLIENT` | Carlos Vega | `centro-medico-san-rafael` | `carlos.vega@correo.pe` | `Cliente123!` |
+| `CLIENT` | Elena Díaz | `centro-medico-san-rafael` | `elena.diaz@correo.pe` | `Cliente123!` |
+
+### Organización 2: **Studio Belleza Nova** (`studio-belleza-nova`)
+
+| Rol | Nombre | Organización (slug) | Correo | Contraseña |
+| --- | --- | --- | --- | --- |
+| `ADMIN` | Valeria Romero | `studio-belleza-nova` | `valeria.romero@bellezanova.example` | `Admin123!` |
+| `RECEPTIONIST` | Sofía Ramírez | `studio-belleza-nova` | `sofia.ramirez@bellezanova.example` | `Recepcion123!` |
+| `PROFESSIONAL` | Camila Flores | `studio-belleza-nova` | `camila.flores@bellezanova.example` | `Profesional123!` |
+| `PROFESSIONAL` | Diego Vargas | `studio-belleza-nova` | `diego.vargas@bellezanova.example` | `Profesional123!` |
+| `PROFESSIONAL` | Natalia Rojas | `studio-belleza-nova` | `natalia.rojas@bellezanova.example` | `Profesional123!` |
+| `CLIENT` | Andrea Salazar | `studio-belleza-nova` | `andrea.salazar@bellezanova.example` | `Cliente123!` |
+| `CLIENT` | Paula Morales | `studio-belleza-nova` | `paula.morales@bellezanova.example` | `Cliente123!` |
+| `CLIENT` | Mateo Castillo | `studio-belleza-nova` | `mateo.castillo@bellezanova.example` | `Cliente123!` |
+
+*(Además se registran 3 clientes adicionales sin cuenta en Studio Belleza Nova: Fernanda Silva, Gabriel Ortiz y Renata Paredes).*
 
 ---
 
