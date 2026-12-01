@@ -55,14 +55,14 @@ El detalle completo de responsabilidades por capa, JWT, RBAC, multi-tenant, cál
 
 ---
 
-## 5. Roles disponibles
+## 5. Roles y rutas disponibles
 
-| Rol | Alcance principal |
-| --- | --- |
-| `ADMIN` | Onboarding, dashboard KPIs, CRUD de servicios, profesionales (servicios/horarios/cuentas), clientes (cuentas), cuentas `RECEPTIONIST` y gestión completa de citas (crear, editar, confirmar, reprogramar, cancelar). |
-| `RECEPTIONIST` | Dashboard operativo, gestión de clientes, consulta de profesionales/servicios y gestión completa de citas (crear, editar, confirmar, reprogramar, cancelar). |
-| `PROFESSIONAL` | Portal propio: agenda interactiva día/semana/mes (`/agenda`) con nombre de cliente, registro de `COMPLETADA`/`NO_ASISTIO`, bloqueos excepcionales (`/bloqueos`) y bandeja de notificaciones (`/notificaciones`). |
-| `CLIENT` | Portal propio: consulta de disponibilidad y reserva online (`/reservar`), gestión de sus citas con nombre del profesional (`/mis-citas`: reprogramar y cancelar) y bandeja de notificaciones (`/notificaciones`). |
+| Rol | Rutas principales (Frontend) | Alcance principal |
+| --- | --- | --- |
+| `ADMIN` | `/dashboard`, `/citas`, `/clientes`, `/profesionales`, `/servicios`, `/recepcionistas` | Onboarding, dashboard analítico con filtros combinados, CRUD de servicios, profesionales (servicios/horarios/cuentas), clientes (cuentas), cuentas `RECEPTIONIST` y gestión completa de citas. |
+| `RECEPTIONIST` | `/dashboard`, `/citas`, `/clientes`, `/profesionales`, `/servicios` | Dashboard operativo/analítico, gestión de clientes, consulta de profesionales/servicios y gestión completa de citas (crear, editar, confirmar, reprogramar, cancelar). |
+| `PROFESSIONAL` | `/agenda`, `/bloqueos`, `/notificaciones` | Portal propio: agenda interactiva día/semana/mes con nombre de cliente, registro de `COMPLETADA`/`NO_ASISTIO`, bloqueos excepcionales y bandeja de notificaciones. |
+| `CLIENT` | `/reservar`, `/mis-citas`, `/notificaciones` | Portal propio: consulta de disponibilidad y reserva online, gestión de sus citas con nombre del profesional (reprogramar y cancelar) y bandeja de notificaciones. |
 
 ---
 
@@ -110,7 +110,7 @@ docker compose -f docker-compose.mongo.yml up -d
 Copy-Item backend\.env.example backend\.env
 Copy-Item frontend\.env.example frontend\.env
 ```
-*(Opcional: editar `JWT_SECRET` en `backend/.env` con un valor local de desarrollo).*
+> **Advertencia de seguridad:** El valor `JWT_SECRET=change-me` en `backend/.env.example` es únicamente un marcador de ejemplo para desarrollo local. Debe reemplazarse por un secreto aleatorio y seguro en `backend/.env` y nunca incluirse en el repositorio. Este entorno es **académico local** y no corresponde a un despliegue en producción.
 
 ### Paso 3: Instalar dependencias (usando lockfiles)
 ```powershell

@@ -18,8 +18,8 @@ export const SLOT_STEP_MINUTES = 30;
 
 // Esta consulta es una foto del estado actual.
 // Entre GET /availability y POST /appointments otro usuario
-// podría tomar el mismo hueco. El booking sigue revalidando
-// dentro de BEGIN IMMEDIATE.
+// podría tomar el mismo hueco. La reserva revalida el solapamiento
+// dentro de withDayLockTransaction usando professionalDayLocks en MongoDB.
 
 function parseRequiredQueryString(value, fieldName) {
   if (typeof value !== 'string' || value.trim() === '') {
