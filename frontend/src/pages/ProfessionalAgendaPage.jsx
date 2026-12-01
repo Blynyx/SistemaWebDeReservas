@@ -1,4 +1,3 @@
-import dayjs from 'dayjs';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import FullCalendar from '@fullcalendar/react';
 import themePlugin from '@fullcalendar/react/themes/classic';
@@ -16,9 +15,12 @@ import {
 } from '../api/self.api.js';
 import { listServices } from '../api/services.api.js';
 import { ProfessionalAppointmentDialog } from '../components/ProfessionalAppointmentDialog.jsx';
+import { toRangeFromDatesSet } from '../utils/agendaRange.js';
 import { getSafeErrorMessage } from '../utils/apiMessages.js';
 import { getStatusLabel, STATUS_LABELS } from '../utils/appointmentStatus.js';
 import { createNameLookup } from '../utils/references.js';
+
+export { toRangeFromDatesSet };
 
 const CALENDAR_PLUGINS = [themePlugin, dayGridPlugin, timeGridPlugin, interactionPlugin];
 
@@ -39,14 +41,6 @@ const VIEWS = {
   timeGridWeek: { buttonText: 'Semana' },
   timeGridDay: { buttonText: 'Día' },
 };
-
-export function toRangeFromDatesSet(info) {
-  // FullCalendar entrega un end exclusivo; el backend espera "to" inclusivo.
-  const from = info.startStr.slice(0, 10);
-  const endExclusive = info.endStr.slice(0, 10);
-  const to = dayjs(endExclusive).subtract(1, 'day').format('YYYY-MM-DD');
-  return { from, to };
-}
 
 export function ProfessionalAgendaPage() {
   const [profile, setProfile] = useState(null);
