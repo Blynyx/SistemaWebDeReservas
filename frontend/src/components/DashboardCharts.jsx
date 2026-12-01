@@ -107,7 +107,7 @@ export function DashboardCharts({ appointments, topServices, frequentClients, na
             <Doughnut data={statusData} options={statusOptions} />
           </div>
         ) : (
-          <p className="panel-status">No hay citas registradas para esta fecha.</p>
+          <p className="panel-status">No hay citas registradas para los filtros seleccionados.</p>
         )}
       </article>
 
@@ -128,7 +128,7 @@ export function DashboardCharts({ appointments, topServices, frequentClients, na
             </ol>
           </>
         ) : (
-          <p className="panel-status">No hay servicios solicitados en esta fecha.</p>
+          <p className="panel-status">No hay servicios solicitados para los filtros seleccionados.</p>
         )}
       </article>
 
@@ -149,7 +149,7 @@ export function DashboardCharts({ appointments, topServices, frequentClients, na
             </ol>
           </>
         ) : (
-          <p className="panel-status">No hay clientes frecuentes registrados en esta fecha.</p>
+          <p className="panel-status">No hay clientes frecuentes para los filtros seleccionados.</p>
         )}
       </article>
     </section>

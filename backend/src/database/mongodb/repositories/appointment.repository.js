@@ -62,7 +62,7 @@ export async function findAllByOrganization(organizationId, { session } = {}) {
   return docs.map(mapAppointmentToLegacy);
 }
 
-export async function findByFilters(organizationId, filters = {}, { session } = {}) {
+export function buildAppointmentFilterQuery(organizationId, filters = {}) {
   requireOrganizationId(organizationId);
   const query = { organizationId };
 
@@ -86,6 +86,12 @@ export async function findByFilters(organizationId, filters = {}, { session } = 
     query.startAt = { $lt: filters.rangeEnd };
     query.endAt = { $gt: filters.rangeStart };
   }
+
+  return query;
+}
+
+export async function findByFilters(organizationId, filters = {}, { session } = {}) {
+  const query = buildAppointmentFilterQuery(organizationId, filters);
 
   const docs = await collection()
     .find(query, { projection: { _id: 0 }, session })

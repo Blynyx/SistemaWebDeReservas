@@ -27,7 +27,7 @@ Ofrecer una plataforma web segura, multi-tenant y transaccional que permita:
 - **Motor de disponibilidad real:** considera servicios activos asignados al profesional, bloques semanales (incluidos bloques separados por descanso o contiguos), bloqueos excepcionales (simples y multi-día) y citas activas (`PROGRAMADA`, `CONFIRMADA`).
 - **Ciclo de vida completo de citas:** registrar, editar datos operativos (`ADMIN`/`RECEPTIONIST`), confirmar, reprogramar, cancelar, completar (`COMPLETADA`) y marcar inasistencia (`NO_ASISTIO`), con snapshots de duración y precio del servicio.
 - **Agenda interactiva (FullCalendar):** vista de día, semana y mes para el rol `PROFESSIONAL`, mostrando nombre legible del cliente sin abrir `/api/v1/clients`.
-- **Dashboard analítico (Chart.js):** conteos operativos por fecha/estado, servicios más solicitados (`topServices`) y clientes frecuentes (`frequentClients`).
+- **Dashboard analítico (Chart.js):** KPIs de citas y gráficos dinámicos con filtros combinados en tiempo real (`GET /api/v1/dashboard?from=&to=&professionalId=&serviceId=&clientId=&status=`, compatible con `?date=`), servicios más solicitados (`topServices`), clientes frecuentes (`frequentClients`) y totales generales de recursos activos.
 - **Notificaciones internas:** generación atómica de avisos por eventos de cita para `CLIENT` y `PROFESSIONAL`, con filtros `read`/`unread` y marcado de lectura idempotente (`readAt`).
 
 ---
